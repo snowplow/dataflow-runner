@@ -7,6 +7,9 @@ on:
     - '*/*'
     - '**'
 
+permissions:
+  contents: read
+
 jobs:
   test:
     name: Compile & Test
@@ -18,7 +21,7 @@ jobs:
 
     steps:
     - name: Install Go
-      uses: actions/setup-go@v5
+      uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
       with:
         go-version: ${{ matrix.go-version }}
 
@@ -27,11 +30,12 @@ jobs:
         mkdir /tmp/consul
         cd /tmp/consul
         wget https://releases.hashicorp.com/consul/1.22.2/consul_1.22.2_linux_amd64.zip
+        echo "e9ad339128e396238f053269bf8f76aeba1b5fada6f6cb60ab19fe70e133acde  consul_1.22.2_linux_amd64.zip" | sha256sum -c -
         unzip consul_1.22.2_linux_amd64.zip
         chmod +x consul
 
     - name: Checkout code
-      uses: actions/checkout@v4
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
     - name: Extract project version from file
       id: version
